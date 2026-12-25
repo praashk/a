@@ -1,0 +1,17 @@
+{
+  "name": "FocusGhar — Study space",
+  "short_name": "FocusGhar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#111827",
+  "description": "A calm study space for SEE students in Nepal.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
