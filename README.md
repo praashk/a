@@ -1,26 +1,32 @@
 # FocusGhar
 
-A calm, mobile-first study PWA for a Nepal Class 10 / SEE student.
+## Publish it free (GitHub Pages)
+1. Unzip the folder.
+2. Create a free account at github.com, then a new **public** repository named `focusghar`.
+3. Choose **Add file > Upload files**, drag in all the files inside the folder (not the folder itself), and Commit.
+4. Go to **Settings > Pages**, set Source to **Deploy from a branch**, branch **main**, folder **/ (root)**, and Save.
+5. After a minute or two, open `https://YOUR-USERNAME.github.io/focusghar/`.
 
-## Run locally
-Because this app uses ES modules, serve the folder over localhost (not `file://`).
+## Install it
+- Android (Chrome): menu > **Add to Home screen / Install app**
+- iPhone (Safari): Share > **Add to Home Screen**
+- Laptop (Chrome or Edge): install icon in the address bar
 
-```bash
-python -m http.server 8000
-```
-Open http://localhost:8000.
+Open it once while online; after that it works offline (YouTube needs internet).
 
-## Deploy free
-1. Create a GitHub repository and upload these files.
-2. In repository Settings → Pages, choose Deploy from a branch, `main`, `/root`.
-3. Open the Pages URL in Chrome/Edge. Use the browser's Install app option.
-4. Use HTTPS (GitHub Pages supplies it) for service workers and PWA install.
+## YouTube search key (free)
+1. Open console.cloud.google.com and create a project.
+2. Enable **YouTube Data API v3**.
+3. **Credentials > Create credentials > API key**.
+4. Restrict the key: Websites = `https://YOUR-USERNAME.github.io/*`, API = YouTube Data API v3.
+5. Paste it into **Settings** inside FocusGhar. Never put it in the code or on GitHub.
 
-## Important notes
-- Study data is stored locally in IndexedDB. Export backups before clearing browser data or changing devices.
-- YouTube search needs your own YouTube Data API v3 key. Add it in Settings. Restrict the key in Google Cloud Console to YouTube Data API v3 and your deployed site. YouTube search consumes quota. Pasting a video URL does not require the API key.
-- The BS calendar uses `bikram-sambat-ts` 0.3.0 via an ESM CDN import. It uses a real lookup dataset for month lengths and conversion (not a month-length formula). The CDN module must be fetched once while online; the app's service worker then caches same-origin assets only. For fully offline calendar startup, vendor the package's published browser bundle into this project and add it to the service worker cache.
-- Test case: the calendar engine's documented conversion supports `adToBs(new Date(2026, 3, 14))` → `{year:2083, month:1, day:1}`. Check this in the browser console.
-- Calendar events and holidays are user-entered. No public holidays are invented.
-- The language control is a visible preference toggle, but full Nepali translations are not yet included.
-- This is a static front-end app. It has no login, server, ads, analytics, or paid service.
+The free daily search limit is small (about 100 searches). Pasting a link does not use it.
+
+## Good to know
+- Data stays in that one browser. Export a backup weekly (Settings). Phone and laptop do not sync; move data with export/import.
+- The timer can only ring while the app is open. Phones may delay the sound when the screen is locked.
+- The YouTube player can still show its own related videos when paused, and creators' end cards in the last seconds.
+- BS dates cover 2075-2085. 2084 onward is provisional: check against the official patro.
+- After editing any file, change VERSION in `sw.js` so installed apps update.
+- Keyboard: `/` searches, `n` quick-adds.
